@@ -17,14 +17,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Restore signing key
         env:
@@ -73,7 +73,7 @@ jobs:
           EXTRA=$("$AAPT" dump permissions shoebox-ai-*.apk | grep '^uses-permission' | grep -vE "'(android.permission.INTERNET|dev.martinvergara.shoebox.ai.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION)'" || true)
           if [ -n "$EXTRA" ]; then echo "::error::Permisos de más: $EXTRA"; exit 1; fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: shoebox-ai-apk
           path: shoebox-ai-*.apk
@@ -82,7 +82,7 @@ jobs:
       # Permite comprobar que el APK salió de este código: gh attestation verify
       - name: Sign build provenance
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: shoebox-ai-*.apk
 
